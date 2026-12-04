@@ -7,3 +7,6 @@
 .idea/
 *.user
 *.suo
+
+# Release zips
+release/

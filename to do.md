@@ -4,17 +4,19 @@ An aid to play less video games.
 
 It will nag like a "clock in a casino."
 
-# Roadmap
+# Changes
 
-## Sprint 2
+## 1.1.0
 
-New Features:
+Converted to Avalonia etc so it can run on Linux too.
+Updated to .net 11.
+Adding compiled executables to GitHub Repo.
+
+## Older changes
 * TTS nag.
-
-Changes:
 * Nag repeats itself instead of just firing off once.
 
-## Future sprints
+# Future ideas
 
 Features:
 * Nice to have - Pick the procrastination process names out of a window of current processes.

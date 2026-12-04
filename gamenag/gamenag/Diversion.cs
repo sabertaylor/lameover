@@ -1,9 +1,8 @@
 ﻿using System;
 using System.ComponentModel;
-using System.Speech.Synthesis;
 using System.Xml.Serialization;
 
-namespace lameover
+namespace gamenag
 {
     public class Diversion : INotifyPropertyChanged
     {
@@ -90,7 +89,11 @@ namespace lameover
                 elapsedSeconds = value;
                 MinutesUsed = string.Format("{0}m", (elapsedSeconds / 60));
 
-                OnPropertyChanged(new PropertyChangedEventArgs("Completion"));
+                // Parent is null while the XML is deserialized; Configuration.Load calls UpdateProgress afterwards.
+                if (Parent != null)
+                {
+                    UpdateProgress();
+                }
             }
         }
 
@@ -99,19 +102,12 @@ namespace lameover
             uint oldCompletedIntervals = completedIntervals;
             ElapsedSeconds += seconds;
 
-            Completion = (uint)((100.0 * ElapsedSeconds / 60 / Parent.NagIntervalInMinutes)) % 100;
-
             if (Process != "Total")
             {
                 // Add to "Total"
                 Parent.Processes[Parent.Processes.Count - 1].AddSeconds(seconds);
             }
 
-            if (completedIntervals != oldCompletedIntervals)
-            {
-                OnPropertyChanged(new PropertyChangedEventArgs("WarningLevelColor"));
-            }
-            
             if (Process == "Total")
             {
                 if (completedIntervals != oldCompletedIntervals)
@@ -121,14 +117,20 @@ namespace lameover
             }
         }
 
+        /// <summary>
+        /// Recalculates the progress bar (percent through the current interval) and its color
+        /// from the elapsed time and the nag interval.
+        /// </summary>
+        public void UpdateProgress()
+        {
+            Completion = (uint)(100.0 * ElapsedSeconds / 60 / Parent.NagIntervalInMinutes) % 100;
+            OnPropertyChanged(new PropertyChangedEventArgs("WarningLevelColor"));
+        }
+
         public void NagTheUser()
         {
-            System.Media.SystemSounds.Beep.Play();
-
-            using (SpeechSynthesizer synth = new SpeechSynthesizer())
-            {
-                synth.Speak(string.Format("You have been using all watched processes for {0} minutes.", (int)(ElapsedSeconds / 60)));
-            }
+            UserAlert.Current.Beep();
+            UserAlert.Current.Speak(string.Format("You have been using all watched processes for {0} minutes.", (int)(ElapsedSeconds / 60)));
         }
 
         public void OnPropertyChanged(PropertyChangedEventArgs e)

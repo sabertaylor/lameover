@@ -1,33 +1,18 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.IO;
-using System.Linq;
-using System.Runtime.Serialization.Formatters.Binary;
-using System.Text;
 using System.Threading;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Media;
 
-namespace lameover
+namespace gamenag
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public Diversions BlockedDiversions;
 
-        public Thread worker;
+        private readonly CancellationTokenSource monitorCancellation = new CancellationTokenSource();
 
         public MainWindow()
         {
@@ -47,25 +32,14 @@ namespace lameover
         {
             ProcessTimer timer = new ProcessTimer(this);
 
-            worker = new Thread(new ThreadStart(timer.InfiniteLoop));
-            worker.Start();
-        }
-
-        protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
-        {
-            if (worker != null)
-            {
-                worker.Abort();
-            }
-
-            base.OnClosing(e);
+            // Started on the UI thread, so the loop updates the diversions on the UI thread too;
+            // only the process scan itself runs in the background.
+            _ = timer.RunAsync(monitorCancellation.Token);
         }
 
         private void addButton_Click(object sender, RoutedEventArgs e)
         {
             BlockedDiversions.AddDiversion(processTextBox.Text, 0);
-
-            blockList.ItemsSource = BlockedDiversions.Processes;
         }
 
         private void removeButton_Click(object sender, RoutedEventArgs e)
@@ -75,12 +49,11 @@ namespace lameover
                 return;
             }
             BlockedDiversions.RemoveDiversion(blockList.SelectedIndex);
-
-            blockList.ItemsSource = BlockedDiversions.Processes;
         }
 
         private void Window_Closed(object sender, EventArgs e)
         {
+            monitorCancellation.Cancel();
             Configuration.Save(BlockedDiversions);
         }
 
@@ -89,7 +62,7 @@ namespace lameover
             uint maxMinutes;
 
             // Input validation.
-            if (!uint.TryParse(MaxTimeTextBox.Text, out maxMinutes))
+            if (!uint.TryParse(MaxTimeTextBox.Text, out maxMinutes) || maxMinutes == 0)
             {
                 MaxTimeTextBox.Text = "NaN";
 
@@ -99,9 +72,29 @@ namespace lameover
             BlockedDiversions.SetMaxTime(maxMinutes);
         }
 
-        private void HelpButton_Click(object sender, RoutedEventArgs e)
+        private async void HelpButton_Click(object sender, RoutedEventArgs e)
         {
-            Process.Start("notepad.exe", "help.txt");
+            string helpFile = Path.Combine(AppContext.BaseDirectory, "help.txt");
+            string helpText = File.Exists(helpFile) ? File.ReadAllText(helpFile) : "help.txt was not found.";
+
+            var helpWindow = new Window
+            {
+                Title = "Game Nag Help",
+                Width = 520,
+                Height = 480,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Content = new ScrollViewer
+                {
+                    Content = new SelectableTextBlock
+                    {
+                        Text = helpText,
+                        Margin = new Thickness(12),
+                        TextWrapping = TextWrapping.Wrap
+                    }
+                }
+            };
+
+            await helpWindow.ShowDialog(this);
         }
     }
 }

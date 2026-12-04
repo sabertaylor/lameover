@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:gamenag"
+        x:Class="gamenag.MainWindow"
+        Title="Game Nag" Width="560" Height="400" MinWidth="460" MinHeight="300"
+        Closed="Window_Closed">
+    <Window.Resources>
+        <local:ColorNameToBrushConverter x:Key="ColorNameToBrush" />
+    </Window.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="8" Margin="10">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <TextBlock Text="Watched processes:" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Content="Help" Click="HelpButton_Click" />
+        </Grid>
+
+        <ListBox Grid.Row="1" x:Name="blockList">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:Diversion">
+                    <Grid ColumnDefinitions="*,50,120" ColumnSpacing="12">
+                        <TextBlock Grid.Column="0" Text="{Binding Process}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding MinutesUsed}" VerticalAlignment="Center" TextAlignment="Right" />
+                        <!-- MinWidth="0": the Fluent theme defaults to 200, which overflows this column. -->
+                        <ProgressBar Grid.Column="2" MinWidth="0" Minimum="0" Maximum="100" VerticalAlignment="Center"
+                                     Value="{Binding Completion}"
+                                     Foreground="{Binding WarningLevelColor, Converter={StaticResource ColorNameToBrush}}" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+            <TextBlock Grid.Column="0" Text="Add/remove process:" VerticalAlignment="Center" />
+            <TextBox Grid.Column="1" x:Name="processTextBox" />
+            <Button Grid.Column="2" Content="Add" Click="addButton_Click" />
+            <Button Grid.Column="3" Content="Remove" Click="removeButton_Click" />
+        </Grid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="Nag every" VerticalAlignment="Center" />
+            <TextBox x:Name="MaxTimeTextBox" Width="60" />
+            <TextBlock Text="minutes" VerticalAlignment="Center" />
+            <Button Content="Set Interval" Click="MaxTimeTextButtonClick" />
+        </StackPanel>
+    </Grid>
+</Window>

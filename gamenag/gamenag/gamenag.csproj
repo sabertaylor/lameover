@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>gamenag</RootNamespace>
+    <AssemblyName>gamenag</AssemblyName>
+    <Nullable>disable</Nullable>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+
+    <Product>Game Nag</Product>
+    <Copyright>Copyright © 2014</Copyright>
+    <Version>1.1.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="configuration.xml" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="gpl-3.0.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="help.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="System.Speech" Version="11.0.0" />
+    <PackageReference Include="System.Windows.Extensions" Version="11.0.0" />
+  </ItemGroup>
+
+</Project>

@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Xml.Serialization;
 
-namespace lameover
+namespace gamenag
 {
     public class Diversions
     {
@@ -85,6 +85,11 @@ namespace lameover
             lock (this)
             {
                 NagIntervalInMinutes = minutes;
+
+                foreach (var process in Processes)
+                {
+                    process.UpdateProgress();
+                }
             }
         }
 

@@ -1,7 +1,7 @@
 using System;
 using Avalonia;
 
-namespace lameover
+namespace gamenag
 {
     internal static class Program
     {

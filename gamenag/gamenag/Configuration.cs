@@ -2,17 +2,21 @@
 using System.IO;
 using System.Xml.Serialization;
 
-namespace lameover
+namespace gamenag
 {
     public static class Configuration
     {
         private const string FileName = "configuration.xml";
 
-        // %APPDATA%\lameover on Windows, ~/.config/lameover on Linux.
+        // %APPDATA%\gamenag on Windows, ~/.config/gamenag on Linux.
         private static readonly string ConfigurationDirectory =
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "lameover");
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "gamenag");
 
         private static string ConfigurationFile => Path.Combine(ConfigurationDirectory, FileName);
+
+        // Where the app saved settings before it was renamed from "Lame Over" to "Game Nag".
+        private static string LegacyConfigurationFile =>
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "lameover", FileName);
 
         // Shipped next to the executable; read until the user's own file has been saved.
         private static string DefaultConfigurationFile => Path.Combine(AppContext.BaseDirectory, FileName);
@@ -30,7 +34,9 @@ namespace lameover
 
         public static Diversions Load()
         {
-            string path = File.Exists(ConfigurationFile) ? ConfigurationFile : DefaultConfigurationFile;
+            string path = File.Exists(ConfigurationFile) ? ConfigurationFile
+                : File.Exists(LegacyConfigurationFile) ? LegacyConfigurationFile
+                : DefaultConfigurationFile;
 
             if (!File.Exists(path))
             {

@@ -2,7 +2,7 @@
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 
-namespace lameover
+namespace gamenag
 {
     public partial class App : Application
     {

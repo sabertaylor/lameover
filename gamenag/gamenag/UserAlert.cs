@@ -6,7 +6,7 @@ using System.Media;
 using System.Runtime.Versioning;
 using System.Speech.Synthesis;
 
-namespace lameover
+namespace gamenag
 {
     /// <summary>
     /// The beep and spoken message used to nag the user, done the right way for each OS.

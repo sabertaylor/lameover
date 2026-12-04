@@ -4,7 +4,7 @@ using Avalonia;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
 
-namespace lameover
+namespace gamenag
 {
     /// <summary>
     /// Turns a color name such as "Green" (see <see cref="Diversion.WarningLevelColor"/>) into a brush.

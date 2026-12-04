@@ -6,7 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 
-namespace lameover
+namespace gamenag
 {
     public partial class MainWindow : Window
     {
@@ -79,7 +79,7 @@ namespace lameover
 
             var helpWindow = new Window
             {
-                Title = "Lame Over Help",
+                Title = "Game Nag Help",
                 Width = 520,
                 Height = 480,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,

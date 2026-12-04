@@ -3,12 +3,12 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0</TargetFramework>
-    <RootNamespace>lameover</RootNamespace>
-    <AssemblyName>lameover</AssemblyName>
+    <RootNamespace>gamenag</RootNamespace>
+    <AssemblyName>gamenag</AssemblyName>
     <Nullable>disable</Nullable>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
 
-    <Product>lameover</Product>
+    <Product>Game Nag</Product>
     <Copyright>Copyright © 2014</Copyright>
     <Version>2.0.0</Version>
   </PropertyGroup>

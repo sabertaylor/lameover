@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using System.Xml.Serialization;
 
-namespace lameover
+namespace gamenag
 {
     public class Diversion : INotifyPropertyChanged
     {

@@ -1,4 +1,4 @@
-# What is lameover?
+# What is Game Nag?
 
 An aid to play less video games.
 

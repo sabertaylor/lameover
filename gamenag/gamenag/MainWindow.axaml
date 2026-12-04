@@ -1,8 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="using:lameover"
-        x:Class="lameover.MainWindow"
-        Title="Lame Over" Width="560" Height="400" MinWidth="460" MinHeight="300"
+        xmlns:local="using:gamenag"
+        x:Class="gamenag.MainWindow"
+        Title="Game Nag" Width="560" Height="400" MinWidth="460" MinHeight="300"
         Closed="Window_Closed">
     <Window.Resources>
         <local:ColorNameToBrushConverter x:Key="ColorNameToBrush" />

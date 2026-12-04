@@ -6,6 +6,10 @@ It will nag like a "clock in a casino."
 
 # Changes
 
+## 1.2.0
+
+Ported to Rust/Slint using AI.
+
 ## 1.1.0
 
 Converted to Avalonia etc so it can run on Linux too.

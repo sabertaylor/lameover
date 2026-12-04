@@ -27,7 +27,7 @@ The program is not signed, so Windows SmartScreen may show "Windows protected yo
         ./gamenag-1.1.0-linux-x64/gamenag
 
    If your archive tool did not keep the execute permission, run `chmod +x gamenag-1.1.0-linux-x64/gamenag` first.
-3. For the spoken nag, install speech-dispatcher (`spd-say`) or `espeak-ng`. The alert sound uses `paplay` or `pw-play`, which most desktops already have. Without them Game Nag still runs, just silently.
+3. Spoken nags use speech-dispatcher (`spd-say`) or `espeak-ng`, which most desktop installs already include. If you hear no speech, install one of them (for example `sudo apt install speech-dispatcher`). The alert sound uses `paplay` or `pw-play`, which most desktops already have. Without them Game Nag still runs, just silently.
 
 Settings are saved in `%APPDATA%\gamenag` on Windows and `~/.config/gamenag` on Linux.
 

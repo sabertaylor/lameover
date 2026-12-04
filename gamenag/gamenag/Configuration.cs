@@ -57,6 +57,7 @@ namespace gamenag
             foreach (var process in diversions.Processes)
             {
                 process.Parent = diversions;
+                process.UpdateProgress();
             }
 
             return diversions;

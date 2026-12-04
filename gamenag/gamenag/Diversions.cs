@@ -85,6 +85,11 @@ namespace gamenag
             lock (this)
             {
                 NagIntervalInMinutes = minutes;
+
+                foreach (var process in Processes)
+                {
+                    process.UpdateProgress();
+                }
             }
         }
 

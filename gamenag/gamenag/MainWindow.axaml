@@ -17,10 +17,11 @@
         <ListBox Grid.Row="1" x:Name="blockList">
             <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="local:Diversion">
-                    <Grid ColumnDefinitions="7*,1*,2*">
+                    <Grid ColumnDefinitions="*,50,120" ColumnSpacing="12">
                         <TextBlock Grid.Column="0" Text="{Binding Process}" VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1" Text="{Binding MinutesUsed}" VerticalAlignment="Center" />
-                        <ProgressBar Grid.Column="2" Minimum="0" Maximum="100" VerticalAlignment="Center"
+                        <TextBlock Grid.Column="1" Text="{Binding MinutesUsed}" VerticalAlignment="Center" TextAlignment="Right" />
+                        <!-- MinWidth="0": the Fluent theme defaults to 200, which overflows this column. -->
+                        <ProgressBar Grid.Column="2" MinWidth="0" Minimum="0" Maximum="100" VerticalAlignment="Center"
                                      Value="{Binding Completion}"
                                      Foreground="{Binding WarningLevelColor, Converter={StaticResource ColorNameToBrush}}" />
                     </Grid>

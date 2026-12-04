@@ -1,0 +1,46 @@
+Game Nag
+
+-------
+
+Frequently Asked Questions:
+
+-------
+
+Q: What is "Game Nag"?
+A: It is a way to play less video games.
+
+Q: How does Game Nag help you?
+A: Every time your total time across all watched processes
+passes another interval (the minutes you Set), Game Nag plays
+an alert sound and says out loud how many minutes you have
+been playing. Each progress bar turns from green to yellow to
+red, then black, as more intervals pass.
+
+Q: How do I reset the time spent playing games?
+A: If Game Nag is on a new day, then the time spent playing
+games is reset to 0.
+
+Q: How do I add a list of video games?
+A: Find the "process" name of your running game, then use the
+Add/Remove buttons to set the list of game processes.
+
+On Windows: open Task Manager > Details. Leave off the ".exe".
+
+On Linux: run "ps -e" in a terminal, or look in System Monitor.
+Linux shortens process names to 15 characters; Game Nag handles
+that, so you can add the full name.
+
+Q: Where are my settings saved?
+A: In %APPDATA%\gamenag on Windows, and ~/.config/gamenag on Linux.
+
+Q: Why do I not hear anything on Linux?
+A: Spoken nags need speech-dispatcher ("spd-say") or "espeak-ng",
+and the beep needs "paplay" or "pw-play". Install one of each.
+
+-------
+
+Q: Where is the source code?
+A: https://github.com/sabertaylor/lameover/
+
+Q: What is the license?
+A: GPL v3. See the included text file for the legal details.

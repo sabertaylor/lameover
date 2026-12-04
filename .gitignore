@@ -10,3 +10,6 @@
 
 # Release zips
 release/
+
+# Rust build output
+target/

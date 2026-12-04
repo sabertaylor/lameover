@@ -1,0 +1,181 @@
+import { Button, LineEdit, ListView, Palette, ScrollView } from "std-widgets.slint";
+
+export struct DiversionRow {
+    process: string,
+    minutes: string,
+    // From 0 to 1: how far through the current nag interval.
+    progress: float,
+    color: color,
+}
+
+export component HelpWindow inherits Window {
+    in property <string> text;
+
+    title: "Game Nag Help";
+    preferred-width: 520px;
+    preferred-height: 480px;
+
+    // Selectable, read-only text. (A TextEdit would scroll itself down a few lines when the window opens.)
+    // The layout makes the ScrollView fill the window; without one it gets no size and nothing shows.
+    VerticalLayout {
+        scroll-view := ScrollView {
+            content-width: self.visible-width;
+            content-height: help-text.preferred-height + 24px;
+
+            help-text := TextInput {
+                x: 12px;
+                y: 12px;
+                width: scroll-view.visible-width - 24px;
+                text: root.text;
+                color: Palette.foreground;
+                read-only: true;
+                single-line: false;
+                wrap: word-wrap;
+            }
+        }
+    }
+}
+
+export component MainWindow inherits Window {
+    in property <[DiversionRow]> rows;
+    in-out property <int> selected-index: -1;
+    in-out property <string> process-text;
+    in-out property <string> interval-text;
+
+    callback add-clicked();
+    callback remove-clicked();
+    callback set-interval-clicked();
+    callback help-clicked();
+
+    title: "Game Nag";
+    preferred-width: 560px;
+    preferred-height: 400px;
+    min-width: 460px;
+    min-height: 300px;
+
+    VerticalLayout {
+        padding: 10px;
+        spacing: 8px;
+
+        HorizontalLayout {
+            Text {
+                text: "Watched processes:";
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+
+            Button {
+                text: "Help";
+                clicked => { root.help-clicked(); }
+            }
+        }
+
+        ListView {
+            vertical-stretch: 1;
+
+            for row[index] in root.rows: Rectangle {
+                property <bool> selected: index == root.selected-index;
+
+                height: 36px;
+                background: selected ? Palette.selection-background : transparent;
+
+                HorizontalLayout {
+                    padding-left: 8px;
+                    padding-right: 8px;
+                    spacing: 12px;
+
+                    Text {
+                        text: row.process;
+                        color: selected ? Palette.selection-foreground : Palette.foreground;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                        overflow: elide;
+                    }
+
+                    Text {
+                        text: row.minutes;
+                        color: selected ? Palette.selection-foreground : Palette.foreground;
+                        width: 50px;
+                        horizontal-alignment: right;
+                        vertical-alignment: center;
+                    }
+
+                    VerticalLayout {
+                        alignment: center;
+
+                        // A progress bar in the warning level's color.
+                        Rectangle {
+                            width: 120px;
+                            height: 8px;
+                            border-radius: 4px;
+                            background: #80808040;
+
+                            Rectangle {
+                                x: 0;
+                                width: parent.width * row.progress;
+                                height: parent.height;
+                                border-radius: parent.border-radius;
+                                background: row.color;
+                            }
+                        }
+                    }
+                }
+
+                TouchArea {
+                    clicked => { root.selected-index = index; }
+                }
+            }
+        }
+
+        HorizontalLayout {
+            spacing: 8px;
+
+            Text {
+                text: "Add/remove process:";
+                vertical-alignment: center;
+            }
+
+            LineEdit {
+                text <=> root.process-text;
+                horizontal-stretch: 1;
+                accepted => { root.add-clicked(); }
+            }
+
+            Button {
+                text: "Add";
+                clicked => { root.add-clicked(); }
+            }
+
+            Button {
+                text: "Remove";
+                clicked => { root.remove-clicked(); }
+            }
+        }
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: 8px;
+
+            Text {
+                text: "Nag every";
+                vertical-alignment: center;
+            }
+
+            LineEdit {
+                text <=> root.interval-text;
+                width: 60px;
+                accepted => { root.set-interval-clicked(); }
+            }
+
+            Text {
+                text: "minutes";
+                vertical-alignment: center;
+            }
+
+            Button {
+                text: "Set Interval";
+                clicked => { root.set-interval-clicked(); }
+            }
+        }
+    }
+}

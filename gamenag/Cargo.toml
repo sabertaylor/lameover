@@ -1,0 +1,32 @@
+[package]
+name = "gamenag"
+version = "1.2.0"
+edition = "2024"
+description = "Game Nag: an aid to play less video games."
+license-file = "gpl-3.0.txt"
+
+[dependencies]
+slint = { version = "1.19.1", default-features = false, features = [
+    "std",
+    "compat-1-2",
+    "backend-default",
+    "renderer-femtovg",
+    "renderer-software",
+    "accessibility",
+] }
+sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
+quick-xml = { version = "0.42.0", features = ["serialize"] }
+serde = { version = "1.0.229", features = ["derive"] }
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock"] }
+dirs = "7.0.0"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Media_Speech",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+slint-build = "1.19.1"

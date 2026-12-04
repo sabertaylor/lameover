@@ -10,18 +10,32 @@ Q: What is "Lame Over"?
 A: It is a way to play less video games.
 
 Q: How does Lame Over help you?
-A: If you go over the quota of minutes that you Set, then a
-whistle will blow.
+A: Every time your total time across all watched processes
+passes another interval (the minutes you Set), Lame Over plays
+an alert sound and says out loud how many minutes you have
+been playing. Each progress bar turns from green to yellow to
+red, then black, as more intervals pass.
 
 Q: How do I reset the time spent playing games?
 A: If Lame Over is on a new day, then the time spent playing
 games is reset to 0.
 
 Q: How do I add a list of video games?
-A: Open Windows Task Manager > Details, and find the "process"
-name that you see there associated with your running game.
-Then use the Add/Remove buttons to set the list of game
-processes.
+A: Find the "process" name of your running game, then use the
+Add/Remove buttons to set the list of game processes.
+
+On Windows: open Task Manager > Details. Leave off the ".exe".
+
+On Linux: run "ps -e" in a terminal, or look in System Monitor.
+Linux shortens process names to 15 characters; Lame Over handles
+that, so you can add the full name.
+
+Q: Where are my settings saved?
+A: In %APPDATA%\lameover on Windows, and ~/.config/lameover on Linux.
+
+Q: Why do I not hear anything on Linux?
+A: Spoken nags need speech-dispatcher ("spd-say") or "espeak-ng",
+and the beep needs "paplay" or "pw-play". Install one of each.
 
 -------
 

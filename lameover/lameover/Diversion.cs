@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ComponentModel;
-using System.Speech.Synthesis;
 using System.Xml.Serialization;
 
 namespace lameover
@@ -123,12 +122,8 @@ namespace lameover
 
         public void NagTheUser()
         {
-            System.Media.SystemSounds.Beep.Play();
-
-            using (SpeechSynthesizer synth = new SpeechSynthesizer())
-            {
-                synth.Speak(string.Format("You have been using all watched processes for {0} minutes.", (int)(ElapsedSeconds / 60)));
-            }
+            UserAlert.Current.Beep();
+            UserAlert.Current.Speak(string.Format("You have been using all watched processes for {0} minutes.", (int)(ElapsedSeconds / 60)));
         }
 
         public void OnPropertyChanged(PropertyChangedEventArgs e)

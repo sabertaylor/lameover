@@ -1,21 +1,28 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml.Serialization;
 
 namespace lameover
 {
     public static class Configuration
     {
-        private const string configurationFile = @"configuration.xml";
+        private const string FileName = "configuration.xml";
+
+        // %APPDATA%\lameover on Windows, ~/.config/lameover on Linux.
+        private static readonly string ConfigurationDirectory =
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "lameover");
+
+        private static string ConfigurationFile => Path.Combine(ConfigurationDirectory, FileName);
+
+        // Shipped next to the executable; read until the user's own file has been saved.
+        private static string DefaultConfigurationFile => Path.Combine(AppContext.BaseDirectory, FileName);
 
         public static void Save(Diversions diversions)
         {
-            System.Xml.Serialization.XmlSerializer serializer = new System.Xml.Serialization.XmlSerializer(typeof(Diversions));
-            using (TextWriter writer = new StreamWriter(configurationFile))
+            Directory.CreateDirectory(ConfigurationDirectory);
+
+            XmlSerializer serializer = new XmlSerializer(typeof(Diversions));
+            using (TextWriter writer = new StreamWriter(ConfigurationFile))
             {
                 serializer.Serialize(writer, diversions);
             }
@@ -23,10 +30,19 @@ namespace lameover
 
         public static Diversions Load()
         {
-            System.Xml.Serialization.XmlSerializer serializer = new System.Xml.Serialization.XmlSerializer(typeof(Diversions));
+            string path = File.Exists(ConfigurationFile) ? ConfigurationFile : DefaultConfigurationFile;
+
+            if (!File.Exists(path))
+            {
+                var fresh = new Diversions();
+                fresh.AddDiversion("Total", 0);
+                return fresh;
+            }
+
+            XmlSerializer serializer = new XmlSerializer(typeof(Diversions));
 
             Diversions diversions;
-            using (TextReader reader = new StreamReader(configurationFile))
+            using (TextReader reader = new StreamReader(path))
             {
                 diversions = (Diversions)serializer.Deserialize(reader);
             }
